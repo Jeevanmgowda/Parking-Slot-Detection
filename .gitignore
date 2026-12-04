@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+frontend/dist/
+.env
+.DS_Store
+# large files live on Google Drive, not Git
+data/*.mp4
+data/*.avi
+data/*.mov
+data/frames/
+data/pklot/
+data/status.json
+data/latest.jpg
+*.pt
+*.onnx
+runs/

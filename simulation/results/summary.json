@@ -1,0 +1,84 @@
+{
+  "assumptions": {
+    "slots": 24,
+    "cars_per_level": 1000,
+    "arrivals_per_day": 500,
+    "search_s_per_slot_range": [
+      2.0,
+      4.0
+    ],
+    "guided_s_per_slot": 1.0,
+    "p_miss_free_slot": 0.2,
+    "idle_rate_gal_per_h_range": [
+      0.2,
+      0.5
+    ],
+    "co2_kg_per_litre": 2.31,
+    "note": "Idle-based numbers are a conservative lower bound (slow cruising burns more than idling)."
+  },
+  "by_occupancy": [
+    {
+      "occupancy": 0.5,
+      "saved_s_low": 2.883,
+      "saved_s_high": 8.059,
+      "co2_kg_per_car_low": 0.0014,
+      "co2_kg_per_car_high": 0.0098,
+      "co2_kg_per_day_low": 0.7002,
+      "co2_kg_per_day_high": 4.8932
+    },
+    {
+      "occupancy": 0.6,
+      "saved_s_low": 3.513,
+      "saved_s_high": 8.721,
+      "co2_kg_per_car_low": 0.0017,
+      "co2_kg_per_car_high": 0.0106,
+      "co2_kg_per_day_low": 0.8532,
+      "co2_kg_per_day_high": 5.2952
+    },
+    {
+      "occupancy": 0.7,
+      "saved_s_low": 4.712,
+      "saved_s_high": 12.886,
+      "co2_kg_per_car_low": 0.0023,
+      "co2_kg_per_car_high": 0.0156,
+      "co2_kg_per_day_low": 1.1444,
+      "co2_kg_per_day_high": 7.8241
+    },
+    {
+      "occupancy": 0.8,
+      "saved_s_low": 6.108,
+      "saved_s_high": 16.614,
+      "co2_kg_per_car_low": 0.003,
+      "co2_kg_per_car_high": 0.0202,
+      "co2_kg_per_day_low": 1.4835,
+      "co2_kg_per_day_high": 10.0876
+    },
+    {
+      "occupancy": 0.9,
+      "saved_s_low": 13.324,
+      "saved_s_high": 34.796,
+      "co2_kg_per_car_low": 0.0065,
+      "co2_kg_per_car_high": 0.0423,
+      "co2_kg_per_day_low": 3.236,
+      "co2_kg_per_day_high": 21.1273
+    },
+    {
+      "occupancy": 0.95,
+      "saved_s_low": 22.76,
+      "saved_s_high": 57.98,
+      "co2_kg_per_car_low": 0.0111,
+      "co2_kg_per_car_high": 0.0704,
+      "co2_kg_per_day_low": 5.5277,
+      "co2_kg_per_day_high": 35.2041
+    },
+    {
+      "occupancy": 1.0,
+      "saved_s_low": 96.0,
+      "saved_s_high": 192.0,
+      "co2_kg_per_car_low": 0.0466,
+      "co2_kg_per_car_high": 0.2332,
+      "co2_kg_per_day_low": 23.3156,
+      "co2_kg_per_day_high": 116.578
+    }
+  ]
+}
