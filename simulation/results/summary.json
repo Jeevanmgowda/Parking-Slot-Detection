@@ -1,6 +1,6 @@
 {
   "assumptions": {
-    "slots": 24,
+    "slots": 40,
     "cars_per_level": 1000,
     "arrivals_per_day": 500,
     "search_s_per_slot_range": [
@@ -19,66 +19,66 @@
   "by_occupancy": [
     {
       "occupancy": 0.5,
-      "saved_s_low": 2.883,
-      "saved_s_high": 8.059,
+      "saved_s_low": 2.981,
+      "saved_s_high": 8.228,
       "co2_kg_per_car_low": 0.0014,
-      "co2_kg_per_car_high": 0.0098,
-      "co2_kg_per_day_low": 0.7002,
-      "co2_kg_per_day_high": 4.8932
+      "co2_kg_per_car_high": 0.01,
+      "co2_kg_per_day_low": 0.724,
+      "co2_kg_per_day_high": 4.9959
     },
     {
       "occupancy": 0.6,
-      "saved_s_low": 3.513,
-      "saved_s_high": 8.721,
+      "saved_s_low": 3.494,
+      "saved_s_high": 9.429,
       "co2_kg_per_car_low": 0.0017,
-      "co2_kg_per_car_high": 0.0106,
-      "co2_kg_per_day_low": 0.8532,
-      "co2_kg_per_day_high": 5.2952
+      "co2_kg_per_car_high": 0.0115,
+      "co2_kg_per_day_low": 0.8486,
+      "co2_kg_per_day_high": 5.7251
     },
     {
       "occupancy": 0.7,
-      "saved_s_low": 4.712,
-      "saved_s_high": 12.886,
-      "co2_kg_per_car_low": 0.0023,
-      "co2_kg_per_car_high": 0.0156,
-      "co2_kg_per_day_low": 1.1444,
-      "co2_kg_per_day_high": 7.8241
+      "saved_s_low": 4.853,
+      "saved_s_high": 12.46,
+      "co2_kg_per_car_low": 0.0024,
+      "co2_kg_per_car_high": 0.0151,
+      "co2_kg_per_day_low": 1.1787,
+      "co2_kg_per_day_high": 7.5654
     },
     {
       "occupancy": 0.8,
-      "saved_s_low": 6.108,
-      "saved_s_high": 16.614,
-      "co2_kg_per_car_low": 0.003,
-      "co2_kg_per_car_high": 0.0202,
-      "co2_kg_per_day_low": 1.4835,
-      "co2_kg_per_day_high": 10.0876
+      "saved_s_low": 6.783,
+      "saved_s_high": 18.375,
+      "co2_kg_per_car_low": 0.0033,
+      "co2_kg_per_car_high": 0.0223,
+      "co2_kg_per_day_low": 1.6474,
+      "co2_kg_per_day_high": 11.1569
     },
     {
       "occupancy": 0.9,
-      "saved_s_low": 13.324,
-      "saved_s_high": 34.796,
-      "co2_kg_per_car_low": 0.0065,
-      "co2_kg_per_car_high": 0.0423,
-      "co2_kg_per_day_low": 3.236,
-      "co2_kg_per_day_high": 21.1273
+      "saved_s_low": 12.769,
+      "saved_s_high": 31.857,
+      "co2_kg_per_car_low": 0.0062,
+      "co2_kg_per_car_high": 0.0387,
+      "co2_kg_per_day_low": 3.1012,
+      "co2_kg_per_day_high": 19.3428
     },
     {
       "occupancy": 0.95,
-      "saved_s_low": 22.76,
-      "saved_s_high": 57.98,
-      "co2_kg_per_car_low": 0.0111,
-      "co2_kg_per_car_high": 0.0704,
-      "co2_kg_per_day_low": 5.5277,
-      "co2_kg_per_day_high": 35.2041
+      "saved_s_low": 20.425,
+      "saved_s_high": 56.214,
+      "co2_kg_per_car_low": 0.0099,
+      "co2_kg_per_car_high": 0.0683,
+      "co2_kg_per_day_low": 4.9606,
+      "co2_kg_per_day_high": 34.1319
     },
     {
       "occupancy": 1.0,
-      "saved_s_low": 96.0,
-      "saved_s_high": 192.0,
-      "co2_kg_per_car_low": 0.0466,
-      "co2_kg_per_car_high": 0.2332,
-      "co2_kg_per_day_low": 23.3156,
-      "co2_kg_per_day_high": 116.578
+      "saved_s_low": 160.0,
+      "saved_s_high": 320.0,
+      "co2_kg_per_car_low": 0.0777,
+      "co2_kg_per_car_high": 0.3886,
+      "co2_kg_per_day_low": 38.8593,
+      "co2_kg_per_day_high": 194.2967
     }
   ]
 }
