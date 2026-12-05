@@ -1,0 +1,5 @@
+# Test + security tooling (not needed at runtime). CI installs this in the `python` and `security` jobs.
+pytest>=8.0
+pip-audit>=2.7
+bandit>=1.8
+detect-secrets>=1.5

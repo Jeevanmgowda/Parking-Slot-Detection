@@ -1,5 +1,29 @@
 node_modules
+frontend/node_modules
 frontend/dist
 .git
+.github
+.venv
+venv
 *.pt
 __pycache__
+*.pyc
+.env
+.env.*
+# agent tooling is not part of the app image
+.agent
+.agents
+.claude
+.gemini
+.gsd
+.archify
+adapters
+# large local data
+data/frames
+data/*.mp4
+data/*.avi
+data/*.mov
+data/status.json
+data/latest.jpg
+runs
+evaluation/results/errors

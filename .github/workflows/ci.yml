@@ -1,18 +1,76 @@
 name: ci
 on: [push, pull_request]
+
+# least privilege: jobs only read the repo
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   python:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.11" }
-      - run: pip install numpy shapely flask flask-cors pandas matplotlib opencv-python-headless pytest
+      # no torch/ultralytics: tests must not need them
+      - run: pip install numpy shapely flask flask-cors pandas matplotlib opencv-python-headless -r requirements-dev.txt
       - run: pytest -q
+
   frontend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: cd frontend && npm install && npm run build
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - run: npm ci --no-fund
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - name: Install runtime deps (CPU torch keeps the audit env small)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt -r requirements-dev.txt
+      # Ignored (see docs/security/REPORT.md): two setuptools advisories that only affect sdist building and
+      # legacy Windows egg installs, never this app's runtime; torch pins setuptools<82 so the fix can't be installed.
+      # torch/torchvision +cpu builds are not on PyPI, so pip-audit skips them (tracked manually in the report).
+      - name: Python dependency audit (pip-audit)
+        run: pip-audit --progress-spinner off --ignore-vuln PYSEC-2026-3447 --ignore-vuln GHSA-xmj3-9gf7-h52w
+      - name: Python static analysis (bandit, medium+ severity)
+        run: bandit -q -r backend detector baseline evaluation simulation scripts -ll
+      - name: Secret scan (detect-secrets, app files only; vendored agent skills excluded)
+        run: |
+          git ls-files | grep -vE '^\.(agents|claude|agent|gsd)/|package-lock\.json$' > files.txt
+          detect-secrets scan $(cat files.txt) > secrets.json
+          python -c "import json,sys; r=json.load(open('secrets.json'))['results']; n=sum(map(len,r.values())); print(n,'potential secrets', list(r)); sys.exit(1 if n else 0)"
+      - name: JS dependency audit (npm audit, high+)
+        working-directory: frontend
+        run: npm audit --audit-level=high
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Build image (not pushed)
+        run: docker build -t parking-ai:ci .
+      - name: Image runs as non-root and has a healthcheck
+        run: |
+          test "$(docker image inspect parking-ai:ci --format '{{.Config.User}}')" = "app"
+          docker image inspect parking-ai:ci --format '{{json .Config.Healthcheck}}' | grep -q api/health
