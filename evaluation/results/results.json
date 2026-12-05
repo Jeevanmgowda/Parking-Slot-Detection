@@ -1,0 +1,1401 @@
+{
+  "conditions": {
+    "labelled_frames": 150,
+    "fit_frames": 50,
+    "test_frames": 100,
+    "weights": "yolov8s.pt",
+    "classical_threshold": 0.10420523670986512,
+    "classical_fit_accuracy": 0.7724761426418885,
+    "adaptive_threshold": 0.12868134783762272,
+    "adaptive_fit_accuracy": 0.8362631843294827,
+    "overlap_threshold": 0.3,
+    "imgsz": 1280,
+    "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+  },
+  "fps": {
+    "classical": 27.77969924065053,
+    "adaptive": 30.214862963844492,
+    "yolo": 23.068649392723596
+  },
+  "methods": {
+    "classical": {
+      "all": {
+        "n": 3986,
+        "accuracy": 0.7548921224284998,
+        "precision": 0.7709700948212983,
+        "recall": 0.8583028826634186,
+        "f1": 0.8122958693563881,
+        "confusion": {
+          "TP": 2114,
+          "TN": 895,
+          "FP": 628,
+          "FN": 349
+        }
+      },
+      "cloudy": {
+        "n": 1320,
+        "accuracy": 0.7666666666666667,
+        "precision": 0.7589098532494759,
+        "recall": 0.9027431421446384,
+        "f1": 0.8246013667425968,
+        "confusion": {
+          "TP": 724,
+          "TN": 288,
+          "FP": 230,
+          "FN": 78
+        }
+      },
+      "rainy": {
+        "n": 1306,
+        "accuracy": 0.7909647779479326,
+        "precision": 0.8758620689655172,
+        "recall": 0.8220064724919094,
+        "f1": 0.8480801335559266,
+        "confusion": {
+          "TP": 762,
+          "TN": 271,
+          "FP": 108,
+          "FN": 165
+        }
+      },
+      "sunny": {
+        "n": 1360,
+        "accuracy": 0.7088235294117647,
+        "precision": 0.6840958605664488,
+        "recall": 0.8555858310626703,
+        "f1": 0.7602905569007262,
+        "confusion": {
+          "TP": 628,
+          "TN": 336,
+          "FP": 290,
+          "FN": 106
+        }
+      }
+    },
+    "adaptive": {
+      "all": {
+        "n": 3986,
+        "accuracy": 0.8193677872553938,
+        "precision": 0.8807339449541285,
+        "recall": 0.8185140073081608,
+        "f1": 0.8484848484848485,
+        "confusion": {
+          "TP": 2016,
+          "TN": 1250,
+          "FP": 273,
+          "FN": 447
+        }
+      },
+      "cloudy": {
+        "n": 1320,
+        "accuracy": 0.821969696969697,
+        "precision": 0.8696219035202086,
+        "recall": 0.8316708229426434,
+        "f1": 0.8502230720203952,
+        "confusion": {
+          "TP": 667,
+          "TN": 418,
+          "FP": 100,
+          "FN": 135
+        }
+      },
+      "rainy": {
+        "n": 1306,
+        "accuracy": 0.8039816232771823,
+        "precision": 0.9329032258064516,
+        "recall": 0.7799352750809061,
+        "f1": 0.8495887191539365,
+        "confusion": {
+          "TP": 723,
+          "TN": 327,
+          "FP": 52,
+          "FN": 204
+        }
+      },
+      "sunny": {
+        "n": 1360,
+        "accuracy": 0.8316176470588236,
+        "precision": 0.8380187416331994,
+        "recall": 0.8528610354223434,
+        "f1": 0.8453747467927076,
+        "confusion": {
+          "TP": 626,
+          "TN": 505,
+          "FP": 121,
+          "FN": 108
+        }
+      }
+    },
+    "yolo": {
+      "all": {
+        "n": 3986,
+        "accuracy": 0.9839438033115906,
+        "precision": 0.9979244499792445,
+        "recall": 0.976045473000406,
+        "f1": 0.986863711001642,
+        "confusion": {
+          "TP": 2404,
+          "TN": 1518,
+          "FP": 5,
+          "FN": 59
+        }
+      },
+      "cloudy": {
+        "n": 1320,
+        "accuracy": 0.9825757575757575,
+        "precision": 0.9961783439490446,
+        "recall": 0.9750623441396509,
+        "f1": 0.9855072463768115,
+        "confusion": {
+          "TP": 782,
+          "TN": 515,
+          "FP": 3,
+          "FN": 20
+        }
+      },
+      "rainy": {
+        "n": 1306,
+        "accuracy": 0.9892802450229708,
+        "precision": 1.0,
+        "recall": 0.9848975188781014,
+        "f1": 0.9923913043478261,
+        "confusion": {
+          "TP": 913,
+          "TN": 379,
+          "FP": 0,
+          "FN": 14
+        }
+      },
+      "sunny": {
+        "n": 1360,
+        "accuracy": 0.9801470588235294,
+        "precision": 0.9971870604781997,
+        "recall": 0.9659400544959128,
+        "f1": 0.9813148788927335,
+        "confusion": {
+          "TP": 709,
+          "TN": 624,
+          "FP": 2,
+          "FN": 25
+        }
+      }
+    }
+  },
+  "errors": {
+    "classical": {
+      "count": 977,
+      "examples": [
+        {
+          "frame": "cloudy_2013-02-26_13_54_34.jpg",
+          "slot_id": "P11",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.073
+        },
+        {
+          "frame": "cloudy_2013-02-26_13_54_34.jpg",
+          "slot_id": "P13",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.096
+        },
+        {
+          "frame": "cloudy_2013-02-26_13_54_34.jpg",
+          "slot_id": "P32",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.091
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P02",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.092
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P13",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.1
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P20",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.129
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P36",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.11
+        },
+        {
+          "frame": "cloudy_2013-03-05_18_45_14.jpg",
+          "slot_id": "P26",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.088
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P04",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.105
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P05",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.12
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P06",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.147
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P09",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.146
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P10",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.149
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P15",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.127
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P16",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.128
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P20",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.12
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P21",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.103
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P25",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.174
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P28",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.119
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P29",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.126
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P35",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.113
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P36",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.108
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P05",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.114
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P06",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.154
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P09",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.123
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P10",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.112
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P15",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.132
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P16",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.172
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P20",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.117
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P23",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.108
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P25",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.159
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P28",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.127
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P29",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.122
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P33",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.116
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P36",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.151
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P37",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.121
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P06",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.123
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P07",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.108
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P09",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.133
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P10",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.16
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P12",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.112
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P15",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.105
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P16",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.106
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P17",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.107
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P20",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.152
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P25",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.177
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P28",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.108
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P29",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.133
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P36",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.118
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P37",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.124
+        }
+      ]
+    },
+    "adaptive": {
+      "count": 720,
+      "examples": [
+        {
+          "frame": "cloudy_2013-02-26_13_54_34.jpg",
+          "slot_id": "P11",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.041
+        },
+        {
+          "frame": "cloudy_2013-02-26_13_54_34.jpg",
+          "slot_id": "P21",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.081
+        },
+        {
+          "frame": "cloudy_2013-02-26_13_54_34.jpg",
+          "slot_id": "P26",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.112
+        },
+        {
+          "frame": "cloudy_2013-02-26_13_54_34.jpg",
+          "slot_id": "P31",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.108
+        },
+        {
+          "frame": "cloudy_2013-02-26_13_54_34.jpg",
+          "slot_id": "P39",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.061
+        },
+        {
+          "frame": "cloudy_2013-02-26_13_54_34.jpg",
+          "slot_id": "P40",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.051
+        },
+        {
+          "frame": "cloudy_2013-02-26_16_34_37.jpg",
+          "slot_id": "P11",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.081
+        },
+        {
+          "frame": "cloudy_2013-02-26_16_34_37.jpg",
+          "slot_id": "P21",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.115
+        },
+        {
+          "frame": "cloudy_2013-02-26_16_34_37.jpg",
+          "slot_id": "P31",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.11
+        },
+        {
+          "frame": "cloudy_2013-02-26_16_34_37.jpg",
+          "slot_id": "P40",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.09
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P02",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.086
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P13",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.122
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P18",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.142
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P21",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.036
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P25",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.129
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P30",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.086
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P38",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.112
+        },
+        {
+          "frame": "cloudy_2013-03-05_12_35_07.jpg",
+          "slot_id": "P39",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.0
+        },
+        {
+          "frame": "cloudy_2013-03-05_18_45_14.jpg",
+          "slot_id": "P13",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.146
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P01",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.138
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P06",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.164
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P07",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.149
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P21",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.097
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P24",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.089
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P26",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.131
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P29",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.158
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P06",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.177
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P07",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.144
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P22",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.111
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P24",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.122
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P29",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.151
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P01",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.158
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P02",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.137
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P03",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.158
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P04",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.166
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P05",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.17
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P06",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.212
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P07",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.229
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P08",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.174
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P09",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.14
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P13",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.164
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P17",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.194
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P18",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.157
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P19",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.2
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P25",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.188
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P28",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.143
+        },
+        {
+          "frame": "cloudy_2013-03-09_18_15_14.jpg",
+          "slot_id": "P29",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.207
+        },
+        {
+          "frame": "cloudy_2013-03-12_10_10_04.jpg",
+          "slot_id": "P02",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.102
+        },
+        {
+          "frame": "cloudy_2013-03-12_10_10_04.jpg",
+          "slot_id": "P26",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.12
+        },
+        {
+          "frame": "cloudy_2013-03-12_10_10_04.jpg",
+          "slot_id": "P31",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.128
+        }
+      ]
+    },
+    "yolo": {
+      "count": 64,
+      "examples": [
+        {
+          "frame": "cloudy_2013-02-26_13_54_34.jpg",
+          "slot_id": "P35",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.858
+        },
+        {
+          "frame": "cloudy_2013-03-09_11_05_05.jpg",
+          "slot_id": "P21",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "cloudy_2013-03-09_13_30_08.jpg",
+          "slot_id": "P24",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "cloudy_2013-03-12_10_10_04.jpg",
+          "slot_id": "P18",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.848
+        },
+        {
+          "frame": "cloudy_2013-03-12_10_10_04.jpg",
+          "slot_id": "P38",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.805
+        },
+        {
+          "frame": "cloudy_2013-03-12_10_10_04.jpg",
+          "slot_id": "P39",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.907
+        },
+        {
+          "frame": "cloudy_2013-03-12_10_10_04.jpg",
+          "slot_id": "P40",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.909
+        },
+        {
+          "frame": "cloudy_2013-03-13_12_40_07.jpg",
+          "slot_id": "P39",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.858
+        },
+        {
+          "frame": "cloudy_2013-03-14_07_00_01.jpg",
+          "slot_id": "P20",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.881
+        },
+        {
+          "frame": "cloudy_2013-03-14_11_45_58.jpg",
+          "slot_id": "P19",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.821
+        },
+        {
+          "frame": "cloudy_2013-03-14_11_45_58.jpg",
+          "slot_id": "P38",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "cloudy_2013-03-14_11_45_58.jpg",
+          "slot_id": "P40",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "cloudy_2013-03-14_14_11_01.jpg",
+          "slot_id": "P29",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.874
+        },
+        {
+          "frame": "cloudy_2013-03-14_14_11_01.jpg",
+          "slot_id": "P31",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.954
+        },
+        {
+          "frame": "cloudy_2013-03-15_06_50_01.jpg",
+          "slot_id": "P21",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "cloudy_2013-03-19_10_35_05.jpg",
+          "slot_id": "P27",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.779
+        },
+        {
+          "frame": "cloudy_2013-03-19_10_35_05.jpg",
+          "slot_id": "P29",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.916
+        },
+        {
+          "frame": "cloudy_2013-03-19_13_05_08.jpg",
+          "slot_id": "P40",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "cloudy_2013-03-20_13_00_08.jpg",
+          "slot_id": "P29",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.886
+        },
+        {
+          "frame": "cloudy_2013-04-12_15_00_09.jpg",
+          "slot_id": "P06",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.757
+        },
+        {
+          "frame": "cloudy_2013-04-13_13_15_08.jpg",
+          "slot_id": "P01",
+          "lighting": "cloudy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "cloudy_2013-04-13_13_15_08.jpg",
+          "slot_id": "P37",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.763
+        },
+        {
+          "frame": "cloudy_2013-04-13_15_40_10.jpg",
+          "slot_id": "P20",
+          "lighting": "cloudy",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.825
+        },
+        {
+          "frame": "rainy_2013-02-26_13_04_33.jpg",
+          "slot_id": "P35",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.872
+        },
+        {
+          "frame": "rainy_2013-03-13_14_20_09.jpg",
+          "slot_id": "P33",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.949
+        },
+        {
+          "frame": "rainy_2013-03-13_14_20_09.jpg",
+          "slot_id": "P39",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.867
+        },
+        {
+          "frame": "rainy_2013-03-13_14_20_09.jpg",
+          "slot_id": "P40",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.733
+        },
+        {
+          "frame": "rainy_2013-03-13_15_55_11.jpg",
+          "slot_id": "P40",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.734
+        },
+        {
+          "frame": "rainy_2013-03-13_17_45_13.jpg",
+          "slot_id": "P37",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.748
+        },
+        {
+          "frame": "rainy_2013-03-13_17_45_13.jpg",
+          "slot_id": "P40",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.753
+        },
+        {
+          "frame": "rainy_2013-03-20_14_05_09.jpg",
+          "slot_id": "P35",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.766
+        },
+        {
+          "frame": "rainy_2013-03-20_14_50_10.jpg",
+          "slot_id": "P35",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.762
+        },
+        {
+          "frame": "rainy_2013-03-20_15_10_10.jpg",
+          "slot_id": "P35",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.758
+        },
+        {
+          "frame": "rainy_2013-03-20_15_10_10.jpg",
+          "slot_id": "P38",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "rainy_2013-03-20_16_10_11.jpg",
+          "slot_id": "P38",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "rainy_2013-03-20_16_35_12.jpg",
+          "slot_id": "P29",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.887
+        },
+        {
+          "frame": "rainy_2013-03-20_17_20_13.jpg",
+          "slot_id": "P06",
+          "lighting": "rainy",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.859
+        },
+        {
+          "frame": "sunny_2013-02-22_10_20_04.jpg",
+          "slot_id": "P29",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.897
+        },
+        {
+          "frame": "sunny_2013-03-02_09_40_04.jpg",
+          "slot_id": "P22",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "sunny_2013-03-02_09_40_04.jpg",
+          "slot_id": "P31",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.968
+        },
+        {
+          "frame": "sunny_2013-03-02_09_40_04.jpg",
+          "slot_id": "P32",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "sunny_2013-03-02_09_40_04.jpg",
+          "slot_id": "P33",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "sunny_2013-03-02_09_40_04.jpg",
+          "slot_id": "P40",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "sunny_2013-03-02_18_00_14.jpg",
+          "slot_id": "P40",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "sunny_2013-03-05_10_20_05.jpg",
+          "slot_id": "P20",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.811
+        },
+        {
+          "frame": "sunny_2013-03-06_17_50_13.jpg",
+          "slot_id": "P37",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.8
+        },
+        {
+          "frame": "sunny_2013-03-06_17_50_13.jpg",
+          "slot_id": "P39",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 0.982
+        },
+        {
+          "frame": "sunny_2013-03-21_12_50_08.jpg",
+          "slot_id": "P28",
+          "lighting": "sunny",
+          "true": "free",
+          "pred": "occupied",
+          "score": 0.685
+        },
+        {
+          "frame": "sunny_2013-03-22_08_50_03.jpg",
+          "slot_id": "P21",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        },
+        {
+          "frame": "sunny_2013-03-22_08_50_03.jpg",
+          "slot_id": "P30",
+          "lighting": "sunny",
+          "true": "occupied",
+          "pred": "free",
+          "score": 1.0
+        }
+      ]
+    }
+  }
+}

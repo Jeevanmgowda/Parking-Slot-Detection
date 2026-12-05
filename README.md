@@ -71,17 +71,61 @@ The metrics script scores three methods on the same frames: **classical (edge)**
 from the [Parking-OpenCv](https://github.com/TheODDYSEY/Parking-OpenCv) tutorial, normalised by polygon area so it works for
 any slot shape) and **YOLO**. Each classical threshold is fitted on every 3rd labelled frame.
 
+## Results (PKLot UFPR05, 40 slots)
+
+![Live dashboard](docs/img/dashboard-live.jpg)
+
+150 labelled frames (50 sunny / 50 cloudy / 50 rainy), ground truth from the PKLot XML. Each classical threshold is fitted on 50 of the frames. All three methods are scored on the other 100 frames (3,986 slot-frames). Full numbers: [evaluation/results/results.md](evaluation/results/results.md).
+
+| Method | Accuracy | Precision | Recall | F1 | FPS (RTX 3050) |
+|---|---|---|---|---|---|
+| classical (edge) | 75.5% | 77.1% | 85.8% | 81.2% | 27.8 |
+| classical (adaptive) | 81.9% | 88.1% | 81.9% | 84.8% | 30.2 |
+| **YOLOv8s, imgsz 1280** | **98.4%** | **99.8%** | **97.6%** | **98.7%** | 23.1 |
+
+Accuracy by weather (edge / adaptive / YOLO):
+- sunny: 70.9 / 83.2 / 98.0%
+- cloudy: 76.7 / 82.2 / 98.3%
+- rainy: 79.1 / 80.4 / 98.9%
+
+YOLO's 64 errors are almost all misses (59 FN, 5 FP). They are dark cars in shade, cars partly hidden by trees, and small cars in the far row. Crops of these are in `evaluation/results/errors/`.
+
+CO₂ (40 slots, 80% occupancy, 500 arrivals/day): **1.6–11.2 kg/day**. This is a model output, not a measurement. Sensitivity to the miss probability and to arrivals: [simulation/results/sensitivity.md](simulation/results/sensitivity.md).
+
+Diagrams: [architecture](docs/diagrams/architecture.svg), [data flow](docs/diagrams/dataflow.svg).
+
+## Demo with PKLot (what we run on the day)
+```bash
+# one-off: UFPR05 from PKLot (CC BY 4.0, see data/README.md), extracted outside OneDrive
+python scripts/pklot_import.py --root <datasets>/PKLot/PKLot/UFPR05 --frames-dir <datasets>/pklot/frames --per-weather 50
+python scripts/frames_to_video.py --src <datasets>/PKLot/PKLot/UFPR05/Sunny/2013-02-23 --out data/demo.mp4 --fps 2
+
+npm --prefix frontend run build          # Flask serves the built dashboard on :5000
+python backend/app.py                    # http://localhost:5000
+python -m detector.run_detector --source data/demo.mp4 --weights yolov8s.pt --imgsz 1280 --debounce 1 --realtime
+```
+PKLot is one photo every ~5 min, so use `--debounce 1`. The debouncer assumes consecutive video frames.
+
+**Fallbacks, in order:**
+1. **No GPU / torch broken:** `--method adaptive --threshold 0.129`. This is the threshold fitted on PKLot. It needs no torch.
+2. **Detector won't start at all:** `python scripts/mock_status.py`. It writes fake data so the dashboard still works.
+3. **Detector crashes mid-demo:** the dashboard shows **NO DATA · Detector stopped** within 5 s (screenshot: `docs/img/dashboard-nodata.jpg`). Restart the detector and it goes live again.
+
+## Security
+All routes are read-only GETs. The API binds to `127.0.0.1` by default and sends CSP / nosniff / frame-deny headers. CORS is off unless `PARKING_CORS_ORIGINS` is set. `PARKING_TRUSTED_HOSTS` is a Host-header allowlist that blocks DNS rebinding; its default is `localhost,127.0.0.1,::1`. Add your hostname or IP when serving on a LAN or from Docker. `/video` allows at most `MAX_STREAMS` (4) streams. CI runs pip-audit, bandit, detect-secrets and npm audit, and builds the Docker image as a non-root user. Audit report and accepted exceptions: [docs/security/REPORT.md](docs/security/REPORT.md).
+
 ## API
 | Endpoint | Returns |
 |---|---|
 | `GET /api/status` | status.json + `age_s`, `stale` (>5 s old → dashboard shows NO DATA) |
 | `GET /api/slots` | slots.json |
 | `GET /api/emissions` | simulation summary (low/high range) |
-| `GET /video` | MJPEG annotated stream (`/frame.jpg` = single-frame fallback) |
+| `GET /video` | MJPEG annotated stream, max `MAX_STREAMS` at once (`/frame.jpg` = single-frame fallback) |
+| `GET /api/health` | `{"ok": true}` (Docker healthcheck) |
 
 ## Deploy
 Everything is designed to run on one laptop offline (that is the Tuesday demo plan).
-For a hosted demo: `docker build -t parking-ai . && docker run -p 8000:8000 parking-ai`
+For a hosted demo: `docker build -t parking-ai . && docker run -p 8000:8000 -e PARKING_TRUSTED_HOSTS=localhost,<your-host> parking-ai`
 (needs `data/demo.mp4` + `data/slots.json`; free tiers rarely have a GPU, so use `--imgsz 640 --stride 2`).
 
 ## Simulation assumptions (say these out loud in the viva)

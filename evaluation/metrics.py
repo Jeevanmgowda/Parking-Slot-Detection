@@ -77,6 +77,15 @@ def save_error_crop(img, slot, err, outdir, pad=20):
     return out
 
 
+def _device_name():
+    try:
+        import torch
+
+        return torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
+    except Exception:  # noqa: BLE001 - torch missing or broken -> classical-only box
+        return "CPU"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--frames", required=True)
@@ -112,6 +121,9 @@ def main():
 
     # 2) score both methods on test_frames
     det = CarDetector(a.weights, imgsz=a.imgsz, classes=None if a.all_classes else VEHICLE_CLASSES)
+    if test_frames:  # warm-up (CUDA init / cuDNN autotune) is not part of steady-state FPS
+        det.detect(cv2.imread(os.path.join(a.frames, test_frames[0])))
+    device = _device_name()
     res = {m: defaultdict(lambda: ([], [])) for m in ORDER}
     t = {m: 0.0 for m in ORDER}
     errors = {m: [] for m in ORDER}
@@ -138,10 +150,10 @@ def main():
                         save_error_crop(img, by_id[sid], errors[m][-1], os.path.join(a.out, "errors", m))
 
     out = {"conditions": {"labelled_frames": len(frames), "fit_frames": len(fit_frames),
-                          "test_frames": len(test_frames), "weights": a.weights,
+                          "test_frames": len(test_frames), "weights": os.path.basename(a.weights),
                           "classical_threshold": fits["classical"][0], "classical_fit_accuracy": fits["classical"][1],
                           "adaptive_threshold": fits["adaptive"][0], "adaptive_fit_accuracy": fits["adaptive"][1],
-                          "overlap_threshold": a.overlap},
+                          "overlap_threshold": a.overlap, "imgsz": a.imgsz, "device": device},
            "fps": {m: len(test_frames) / t[m] if t[m] else 0 for m in ORDER},
            "methods": {}}
     for m in res:
@@ -169,7 +181,7 @@ def main():
               + (f" (crops of the first {a.save_errors} per method in errors/)" if a.save_errors else "")]
     lines += ["", f"Conditions: {len(frames)} labelled frames ({len(fit_frames)} used to fit the classical thresholds: "
                   f"edge {fits['classical'][0]:.3f}, adaptive {fits['adaptive'][0]:.3f}; {len(test_frames)} test frames), "
-                  f"weights={a.weights}, CPU timing."]
+                  f"weights={os.path.basename(a.weights)}, imgsz={a.imgsz}, timing on {device} (warm-up excluded)."]
     with open(os.path.join(a.out, "results.md"), "w") as f:
         f.write("\n".join(lines))
     print("\n".join(lines))

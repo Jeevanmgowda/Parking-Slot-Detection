@@ -1,0 +1,25 @@
+# Viva notes
+
+- **Occupancy rule:** a slot counts as occupied when a YOLO vehicle box covers at least 30% of the slot polygon's area (`DEFAULT_OVERLAP`).
+  - We use slot area, not IoU, because a big car can overhang a small slot.
+- **Debounce:** a slot's state only flips after 5 consecutive frames agree. This stops flicker from one missed detection.
+  - PKLot is one photo every ~5 min, so the demo runs with `--debounce 1`.
+- **Classical baselines:** each threshold is fitted on every 3rd labelled frame and scored on the rest.
+  - Fitted on PKLot: edge 0.104, adaptive 0.129.
+  - The default adaptive value of 0.175 is from the Parking-OpenCv tutorial geometry.
+- **Why YOLO wins (98.4% vs 81.9% / 75.5%):**
+  - Classical methods measure texture inside the polygon, so shadows, wet asphalt and painted lines look like cars.
+  - YOLO recognises the car itself. Its accuracy stays at 98–99% in sun, cloud and rain.
+  - Its errors are dark cars in shade, cars partly hidden by trees, and small cars in the far row.
+- **Speed:** YOLOv8s at imgsz 1280 runs at about 23 FPS end to end on an RTX 3050, about 39 FPS for detection alone. The target was ≥5.
+- **Freshness:** the detector writes `status.json` atomically (temp file, then `os.replace`). The API marks it stale after 5 s and the dashboard shows NO DATA.
+- **Simulation:** the outputs are model results under stated assumptions (see the README), not measurements.
+  - The idle-based CO₂ figure is a lower bound.
+  - Sensitivity to p_miss and arrivals/day is in `simulation/results/sensitivity.md`.
+- **Security:** see `docs/security/REPORT.md`.
+  - The audit found one issue, a path-traversal lead through PKLot ids, and it is fixed.
+  - The API also has a Host allowlist, CSP and a stream cap.
+- **Limitations:**
+  - one camera only (UFPR05);
+  - COCO weights, not fine-tuned on PKLot;
+  - no shadow-specific category, because PKLot only has sunny, cloudy and rainy.
