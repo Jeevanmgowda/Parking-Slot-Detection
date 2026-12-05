@@ -15,6 +15,7 @@ import argparse
 import csv
 import math
 import os
+import re
 import shutil
 import sys
 from collections import Counter
@@ -37,12 +38,21 @@ def rect_corners(cx, cy, w, h, angle_deg):
     return pts
 
 
+SAFE_ID = re.compile(r"[A-Za-z0-9_-]{1,32}")
+
+
+def _id_key(s):
+    return (0, int(s), "") if s.isascii() and s.isdigit() else (1, 0, s)
+
+
 def parse_xml(path):
     """Return {space_id: {'polygon': [(x,y),...], 'occupied': bool|None}}."""
     root = ET.parse(path).getroot()
     out = {}
     for sp in root.iter("space"):
         sid = sp.get("id")
+        if not isinstance(sid, str) or not SAFE_ID.fullmatch(sid):
+            continue  # ids become slot ids, file names and dashboard text: keep them boring
         pts = [(int(p.get("x")), int(p.get("y"))) for p in sp.findall("./contour/point")]
         if len(pts) < 3:
             rr = sp.find("rotatedRect")
@@ -82,7 +92,10 @@ def spread_sample(items, n):
 
 
 def slot_id(space_id, width):
-    return f"P{int(space_id):0{width}d}" if str(space_id).isdigit() else f"P{space_id}"
+    space_id = str(space_id)
+    if not SAFE_ID.fullmatch(space_id):
+        raise ValueError(f"unsafe PKLot space id: {space_id!r}")
+    return f"P{int(space_id):0{width}d}" if space_id.isascii() and space_id.isdigit() else f"P{space_id}"
 
 
 def main(argv=None):
@@ -105,11 +118,11 @@ def main(argv=None):
     for _w, _jpg, xml in pairs[:: max(1, len(pairs) // 200)]:
         p = parse_xml(xml)
         parsed[xml] = p
-        sets[tuple(sorted(p, key=lambda s: int(s) if s.isdigit() else s))] += 1
+        sets[tuple(sorted(p, key=_id_key))] += 1
     ids = list(sets.most_common(1)[0][0])
-    ref_xml = next(x for x, p in parsed.items() if tuple(sorted(p, key=lambda s: int(s) if s.isdigit() else s)) == tuple(ids))
+    ref_xml = next(x for x, p in parsed.items() if tuple(sorted(p, key=_id_key)) == tuple(ids))
     ref = parsed[ref_xml]
-    width = max(2, len(str(max((int(i) for i in ids if i.isdigit()), default=0))))
+    width = max(2, len(str(max((int(i) for i in ids if i.isascii() and i.isdigit()), default=0))))
     slots = [{"id": slot_id(i, width), "polygon": ref[i]["polygon"]} for i in ids]
 
     import cv2  # only needed for the frame size

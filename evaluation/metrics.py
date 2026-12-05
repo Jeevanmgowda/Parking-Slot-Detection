@@ -10,6 +10,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import time
 from collections import defaultdict
 
@@ -23,6 +24,7 @@ from detector.occupancy import DEFAULT_OVERLAP, raw_states
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLASSICAL = {"classical": "edge", "adaptive": "adaptive"}  # result key -> baseline.classical method
 ORDER = ("classical", "adaptive", "yolo")
+SAFE_NAME = re.compile(r"[^A-Za-z0-9_.-]")
 LABEL = {"classical": "classical (edge)", "adaptive": "classical (adaptive)", "yolo": "yolo"}
 
 
@@ -65,8 +67,14 @@ def save_error_crop(img, slot, err, outdir, pad=20):
     cv2.putText(crop, f"{err['slot_id']} true={err['true']} pred={err['pred']} {err['lighting']}", (4, 16),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
     os.makedirs(outdir, exist_ok=True)
-    name = f"{os.path.splitext(err['frame'])[0]}_{err['slot_id']}.jpg"
-    cv2.imwrite(os.path.join(outdir, name), crop)
+    # frame/slot ids come from labels.csv (possibly a third-party dataset): never let them pick the directory
+    stem = os.path.splitext(os.path.basename(str(err["frame"])))[0]
+    name = SAFE_NAME.sub("_", f"{stem}_{err['slot_id']}") + ".jpg"
+    out = os.path.realpath(os.path.join(outdir, name))
+    if os.path.dirname(out) != os.path.realpath(outdir):
+        raise ValueError(f"refusing to write error crop outside {outdir}: {name!r}")
+    cv2.imwrite(out, crop)
+    return out
 
 
 def main():

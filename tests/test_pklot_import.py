@@ -84,3 +84,31 @@ def test_frames_to_video_roundtrip(tmp_path):
     assert n == 4 and size == (80, 60)
     cap = cv2.VideoCapture(str(tmp_path / "v.mp4"))
     assert int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) == 4
+
+
+def test_unsafe_space_ids_are_dropped(tmp_path):
+    """Security regression: dataset XML ids become slot ids, labels and file names."""
+    p = tmp_path / "evil.xml"
+    p.write_text('<?xml version="1.0"?><parking>'
+                 '<space id="../../escape" occupied="1"><contour><point x="1" y="1"/><point x="9" y="1"/>'
+                 '<point x="9" y="9"/></contour></space>'
+                 '<space id="7" occupied="0"><contour><point x="1" y="1"/><point x="9" y="1"/>'
+                 '<point x="9" y="9"/></contour></space></parking>', encoding="utf-8")
+    assert list(pk.parse_xml(str(p))) == ["7"]
+    with pytest.raises(ValueError):
+        pk.slot_id("a/b", 2)
+    assert pk.slot_id("7", 2) == "P07" and pk.slot_id("A-1", 2) == "PA-1"
+
+
+def test_error_crop_cannot_leave_outdir(tmp_path):
+    from evaluation.metrics import save_error_crop
+
+    img = np.zeros((50, 50, 3), np.uint8)
+    slot = {"polygon": [[5, 5], [20, 5], [20, 20], [5, 20]]}
+    outdir = tmp_path / "out" / "errors" / "yolo"
+    err = {"frame": "../../sunny_a.jpg", "slot_id": "P/../../../../escape", "true": "occupied",
+           "pred": "free", "lighting": "sunny"}
+    written = save_error_crop(img, slot, err, str(outdir))
+    assert os.path.dirname(written) == os.path.realpath(outdir)
+    assert not (tmp_path / "escape.jpg").exists() and not (tmp_path / "out" / "escape.jpg").exists()
+    assert len(os.listdir(outdir)) == 1
