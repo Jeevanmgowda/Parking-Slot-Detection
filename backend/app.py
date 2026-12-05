@@ -31,6 +31,11 @@ DIST_DIR = os.path.join(REPO_ROOT, "frontend", "dist")
 STALE_AFTER_S = float(os.environ.get("STALE_AFTER_S", 5))
 STREAM_FPS = 10
 MAX_STREAMS = int(os.environ.get("MAX_STREAMS", 4))
+# Host-header allowlist (blocks DNS rebinding from a web page against a loopback-bound API).
+# Comma-separated; "*" disables the check (Docker behind a known hostname should list it instead).
+_TRUSTED = os.environ.get("PARKING_TRUSTED_HOSTS", "localhost,127.0.0.1,::1,[::1]")
+TRUSTED_HOSTS = None if _TRUSTED.strip() == "*" else [h.strip() for h in _TRUSTED.split(",") if h.strip()]
+KEEPALIVE_S = 2.0  # re-send the frame at least this often so dead clients are noticed and release their slot
 CORS_ORIGINS = [o.strip() for o in os.environ.get("PARKING_CORS_ORIGINS", "").split(",") if o.strip()]
 
 SECURITY_HEADERS = {
@@ -45,6 +50,7 @@ SECURITY_HEADERS = {
 
 app = Flask(__name__)
 app.config["JSON_SORT_KEYS"] = False
+app.config["TRUSTED_HOSTS"] = TRUSTED_HOSTS
 if CORS_ORIGINS:
     from flask_cors import CORS
 
@@ -134,11 +140,13 @@ def frame():
 def _mjpeg():
     """Yield frames forever; the stream slot is released when the client goes away (generator closed)."""
     try:
-        last = None
+        last, sent_at = None, 0.0
         while True:
             jpg = _latest_frame()
-            if jpg is not None and jpg != last:
-                last = jpg
+            now = time.monotonic()
+            # a write is the only way to notice a vanished client, so write even when the detector is frozen
+            if jpg is not None and (jpg != last or now - sent_at >= KEEPALIVE_S):
+                last, sent_at = jpg, now
                 yield b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + jpg + b"\r\n"
             time.sleep(1.0 / STREAM_FPS)
     finally:

@@ -8,6 +8,7 @@ Writes simulation/results/sensitivity.csv and sensitivity.md (paste the table in
 import argparse
 import json
 import os
+import sys
 
 import pandas as pd
 
@@ -71,6 +72,8 @@ def main():
     md = to_markdown(df, n)
     with open(os.path.join(a.out, "sensitivity.md"), "w", encoding="utf-8") as f:
         f.write(md + "\n")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows cp1252 console vs CO₂
     print(md)
 
 

@@ -12,7 +12,7 @@ import pytest
 def load_app(monkeypatch, tmp_path, **env):
     monkeypatch.setenv("PARKING_DATA_DIR", str(tmp_path))
     monkeypatch.setenv("PARKING_SIM_JSON", str(tmp_path / "summary.json"))
-    for k in ("PARKING_CORS_ORIGINS", "MAX_STREAMS"):
+    for k in ("PARKING_CORS_ORIGINS", "MAX_STREAMS", "PARKING_TRUSTED_HOSTS"):
         monkeypatch.delenv(k, raising=False)
     for k, v in env.items():
         monkeypatch.setenv(k, v)
@@ -119,3 +119,27 @@ def test_video_stream_cap(monkeypatch, tmp_path):
 def test_emissions_missing_is_404(monkeypatch, tmp_path):
     _, c = load_app(monkeypatch, tmp_path)
     assert c.get("/api/emissions").status_code == 404
+
+
+def test_host_allowlist_blocks_dns_rebinding(monkeypatch, tmp_path):
+    _, c = load_app(monkeypatch, tmp_path)
+    assert c.get("/api/health").status_code == 200                                  # Host: localhost
+    assert c.get("/api/health", headers={"Host": "127.0.0.1:5000"}).status_code == 200
+    assert c.get("/api/health", headers={"Host": "attacker.example"}).status_code == 400
+    _, c = load_app(monkeypatch, tmp_path, PARKING_TRUSTED_HOSTS="parking.lan")
+    assert c.get("/api/health", headers={"Host": "parking.lan:8000"}).status_code == 200
+    assert c.get("/api/health", headers={"Host": "localhost"}).status_code == 400
+    _, c = load_app(monkeypatch, tmp_path, PARKING_TRUSTED_HOSTS="*")
+    assert c.get("/api/health", headers={"Host": "anything.example"}).status_code == 200
+
+
+def test_stream_resends_unchanged_frame_as_keepalive(monkeypatch, tmp_path):
+    mod, _ = load_app(monkeypatch, tmp_path)
+    (tmp_path / "latest.jpg").write_bytes(b"jpg-same")
+    monkeypatch.setattr(mod, "KEEPALIVE_S", 0.0)
+    assert mod._streams.acquire(blocking=False)
+    g = mod._mjpeg()
+    assert b"same" in next(g) and b"same" in next(g)  # frozen detector still produces writes
+    g.close()                                          # -> finally releases the slot
+    held = [mod._streams.acquire(blocking=False) for _ in range(mod.MAX_STREAMS)]
+    assert all(held)
