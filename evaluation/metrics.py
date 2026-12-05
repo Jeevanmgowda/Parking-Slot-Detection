@@ -53,6 +53,22 @@ def load_labels(path):
     return labels, lighting
 
 
+def save_error_crop(img, slot, err, outdir, pad=20):
+    """Write the slot's neighbourhood with its polygon and true/pred label, for error analysis."""
+    pts = np.array(slot["polygon"], np.int32)
+    x, y, w, h = cv2.boundingRect(pts)
+    H, W = img.shape[:2]
+    x0, y0, x1, y1 = max(0, x - pad), max(0, y - pad), min(W, x + w + pad), min(H, y + h + pad)
+    crop = img[y0:y1, x0:x1].copy()
+    cv2.polylines(crop, [pts - [x0, y0]], True, (0, 0, 255), 2)
+    crop = cv2.copyMakeBorder(crop, 22, 0, 0, 0, cv2.BORDER_CONSTANT, value=(0, 0, 0))
+    cv2.putText(crop, f"{err['slot_id']} true={err['true']} pred={err['pred']} {err['lighting']}", (4, 16),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
+    os.makedirs(outdir, exist_ok=True)
+    name = f"{os.path.splitext(err['frame'])[0]}_{err['slot_id']}.jpg"
+    cv2.imwrite(os.path.join(outdir, name), crop)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--frames", required=True)
@@ -63,6 +79,8 @@ def main():
     ap.add_argument("--overlap", type=float, default=DEFAULT_OVERLAP)
     ap.add_argument("--all-classes", action="store_true")
     ap.add_argument("--out", default=os.path.join(HERE, "results"))
+    ap.add_argument("--save-errors", type=int, default=0, metavar="N",
+                    help="save up to N annotated crops of misclassified slots per method into <out>/errors/")
     a = ap.parse_args()
 
     from detector.yolo_detector import VEHICLE_CLASSES, CarDetector
@@ -88,6 +106,8 @@ def main():
     det = CarDetector(a.weights, imgsz=a.imgsz, classes=None if a.all_classes else VEHICLE_CLASSES)
     res = {m: defaultdict(lambda: ([], [])) for m in ORDER}
     t = {m: 0.0 for m in ORDER}
+    errors = {m: [] for m in ORDER}
+    by_id = {s["id"]: s for s in slots}
     for fr in test_frames:
         img = cv2.imread(os.path.join(a.frames, fr))
         t0 = time.time(); boxes = det.detect(img); ys = raw_states(slots, boxes, a.overlap); t["yolo"] += time.time() - t0
@@ -99,6 +119,15 @@ def main():
                 res["yolo"][key][0].append(occ); res["yolo"][key][1].append(ys[sid][0] == "occupied")
                 for k in CLASSICAL:
                     res[k][key][0].append(occ); res[k][key][1].append(cd[k][sid] >= fits[k][0])
+            preds ={"yolo": (ys[sid][0] == "occupied", ys[sid][1]),
+                     **{k: (cd[k][sid] >= fits[k][0], cd[k][sid]) for k in CLASSICAL}}
+            for m, (pred, score) in preds.items():
+                if pred != occ:
+                    errors[m].append({"frame": fr, "slot_id": sid, "lighting": lighting[fr],
+                                      "true": "occupied" if occ else "free",
+                                      "pred": "occupied" if pred else "free", "score": round(float(score), 3)})
+                    if len(errors[m]) <= a.save_errors:
+                        save_error_crop(img, by_id[sid], errors[m][-1], os.path.join(a.out, "errors", m))
 
     out = {"conditions": {"labelled_frames": len(frames), "fit_frames": len(fit_frames),
                           "test_frames": len(test_frames), "weights": a.weights,
@@ -109,6 +138,7 @@ def main():
            "methods": {}}
     for m in res:
         out["methods"][m] = {k: scores(*v) for k, v in res[m].items()}
+    out["errors"] = {m: {"count": len(errors[m]), "examples": errors[m][:50]} for m in ORDER}
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "results.json"), "w") as f:
         json.dump(out, f, indent=2)
@@ -127,6 +157,8 @@ def main():
         lines += ["", f"Confusion matrix ({LABEL[m]}; rows=true, cols=pred):", "",
                   "| | pred free | pred occupied |", "|---|---|---|",
                   f"| true free | {c['TN']} | {c['FP']} |", f"| true occupied | {c['FN']} | {c['TP']} |"]
+    lines += ["", "Misclassified slot-frames: " + ", ".join(f"{LABEL[m]} {len(errors[m])}" for m in ORDER)
+              + (f" (crops of the first {a.save_errors} per method in errors/)" if a.save_errors else "")]
     lines += ["", f"Conditions: {len(frames)} labelled frames ({len(fit_frames)} used to fit the classical thresholds: "
                   f"edge {fits['classical'][0]:.3f}, adaptive {fits['adaptive'][0]:.3f}; {len(test_frames)} test frames), "
                   f"weights={a.weights}, CPU timing."]

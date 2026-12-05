@@ -28,3 +28,14 @@ def test_unguided_never_faster_than_guided_when_no_miss():
 def test_run_positive_savings_and_monotonic_cost():
     df = run(20, cars=200)
     assert (df.mean_saved_s > 0).all()
+
+
+def test_sensitivity_grid_shape_and_monotonic():
+    from simulation.sensitivity import grid, to_markdown
+
+    df = grid(20, occupancy=0.8, cars=100)
+    assert len(df) == 9
+    # more arrivals -> proportionally more CO2 per day (same per-car saving)
+    g = df[df.p_miss == 0.2].sort_values("arrivals_per_day")
+    assert g.co2_kg_per_day_low.is_monotonic_increasing and (g.co2_kg_per_day_low > 0).all()
+    assert "p_miss" in to_markdown(df, 20)

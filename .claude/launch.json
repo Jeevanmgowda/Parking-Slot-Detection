@@ -3,14 +3,24 @@
   "configurations": [
     {
       "name": "parking-api",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["backend/app.py"],
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "backend/app.py"
+      ],
       "port": 5000
     },
     {
       "name": "parking-dashboard",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--port", "5173"],
+      "runtimeArgs": [
+        "--prefix",
+        "frontend",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173"
+      ],
       "port": 5173
     }
   ]
