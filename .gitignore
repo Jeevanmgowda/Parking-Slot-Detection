@@ -17,3 +17,8 @@ data/latest.jpg
 *.pt
 *.onnx
 runs/
+# agent tooling
+.archify/
+.gsd/journal*.md
+.claude/settings.local.json
+.claude/worktrees/

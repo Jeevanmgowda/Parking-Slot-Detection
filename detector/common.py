@@ -31,6 +31,22 @@ def save_slots(path, camera, frame_size, slots):
         json.dump(cfg, f, indent=2)
 
 
+def slot_at(slots, x, y):
+    """Index of the slot whose polygon contains (x, y) (edges count), or None. Last-drawn wins."""
+    for i in range(len(slots) - 1, -1, -1):
+        poly = np.array(slots[i]["polygon"], np.int32)
+        if cv2.pointPolygonTest(poly, (float(x), float(y)), False) >= 0:
+            return i
+    return None
+
+
+def next_slot_id(slots, prefix):
+    """prefix + (highest existing number for that prefix + 1), so ids stay unique after deletes."""
+    nums = [int(s["id"][len(prefix):]) for s in slots
+            if s["id"].startswith(prefix) and s["id"][len(prefix):].isdigit()]
+    return f"{prefix}{max(nums, default=0) + 1}"
+
+
 def atomic_write_bytes(path, data: bytes):
     """Write then rename so readers never see a half-written file."""
     d = os.path.dirname(os.path.abspath(path))
