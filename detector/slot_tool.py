@@ -2,13 +2,14 @@
 
     python -m detector.slot_tool --image data/frame.jpg --out data/slots.json --prefix A
 
-Keys:  left-click = add corner (4 per slot, auto-closes)   u = undo   s = save   q = quit
+Mouse: left-click = add corner (4 per slot, auto-closes)   right-click inside a slot = delete it
+Keys:  u = undo   s = save   q = quit
 """
 import argparse
 
 import cv2
 
-from detector.common import load_slots, save_slots
+from detector.common import load_slots, next_slot_id, save_slots, slot_at
 
 import numpy as np
 
@@ -48,18 +49,23 @@ def main():
             cv2.circle(vis, p, 4, (0, 0, 255), -1)
         if len(cur) > 1:
             cv2.polylines(vis, [np.array(cur, np.int32)], False, (0, 0, 255), 1)
-        cv2.imshow("slot tool  (click corners | u undo | s save | q quit)", vis)
+        cv2.imshow("slot tool  (click corners | right-click delete | u undo | s save | q quit)", vis)
 
     def on_mouse(ev, x, y, *_):
         if ev == cv2.EVENT_LBUTTONDOWN:
             cur.append((x, y))
             if len(cur) == a.corners:
-                slots.append({"id": f"{a.prefix}{len(slots) + 1}", "polygon": list(cur)})
+                slots.append({"id": next_slot_id(slots, a.prefix), "polygon": list(cur)})
                 cur.clear()
             redraw()
+        elif ev == cv2.EVENT_RBUTTONDOWN:
+            i = slot_at(slots, x, y)
+            if i is not None:
+                print(f"deleted {slots.pop(i)['id']}")
+                redraw()
 
-    cv2.namedWindow("slot tool  (click corners | u undo | s save | q quit)")
-    cv2.setMouseCallback("slot tool  (click corners | u undo | s save | q quit)", on_mouse)
+    cv2.namedWindow("slot tool  (click corners | right-click delete | u undo | s save | q quit)")
+    cv2.setMouseCallback("slot tool  (click corners | right-click delete | u undo | s save | q quit)", on_mouse)
     redraw()
     while True:
         k = cv2.waitKey(50) & 0xFF

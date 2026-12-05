@@ -39,12 +39,14 @@ cd frontend && npm run dev             # terminal 3: http://localhost:5173
 ```bash
 # 1. get a frame and draw slot polygons (4 clicks per slot; u undo, s save, q quit)
 python scripts/extract_frames.py data/lot.mp4 data/frames --every 30 --max 100
-python -m detector.slot_tool --image data/frames/frame_0000.jpg --out data/slots.json
+python -m detector.slot_tool --image data/frames/frame_0000.jpg --out data/slots.json   # right-click a slot to delete it
 
 # 2. run YOLO on the video -> status.json + annotated frames
 python -m detector.run_detector --source data/lot.mp4 --slots data/slots.json --realtime
 #    slow laptop?  add:  --imgsz 640 --stride 2
 #    PKLot fine-tuned weights?  --weights runs/detect/train/weights/best.pt --all-classes
+#    no torch / GPU?  --method adaptive  (or edge) runs a classical baseline instead of YOLO;
+#                     add --show --debug to watch the binary mask it counts, --threshold to tune
 
 # 3. simulation (writes simulation/results/*.csv|png|json; served at /api/emissions)
 python -m simulation.simulate --arrivals-per-day 500
@@ -56,13 +58,18 @@ cd frontend && npm run dev
 `--source` also accepts a folder of images (PKLot sequence fallback) or a camera index.
 Keep the frame size the same when drawing slots and running the detector (slots.json stores `frame_size`).
 
-## Evaluation (YOLO vs classical)
+## Evaluation (YOLO vs two classical baselines)
 ```bash
 python -m evaluation.label_tool --frames data/frames --slots data/slots.json --lighting sunny
 python -m evaluation.metrics --frames data/frames --slots data/slots.json --weights yolov8n.pt
 ```
 Label ~100 frames across sunny / shadow / overcast (re-run the label tool per clip with `--lighting`).
 Label tool prefills guesses from the baseline: **check every slot by eye**. Report the printed conditions with the numbers.
+
+The metrics script scores three methods on the same frames: **classical (edge)** (CLAHE + Canny edge density),
+**classical (adaptive)** (adaptive threshold, median blur, dilate, then the white-pixel fraction of the slot; the method
+from the [Parking-OpenCv](https://github.com/TheODDYSEY/Parking-OpenCv) tutorial, normalised by polygon area so it works for
+any slot shape) and **YOLO**. Each classical threshold is fitted on every 3rd labelled frame.
 
 ## API
 | Endpoint | Returns |

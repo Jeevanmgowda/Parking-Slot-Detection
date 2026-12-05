@@ -33,7 +33,14 @@ for f in range(150):
         cv2.polylines(img, [pts], True, (255, 255, 255), 2)
         if occ[s["id"]]:
             x1, y1 = pts.min(axis=0) + 12; x2, y2 = pts.max(axis=0) - 12
-            cv2.rectangle(img, tuple(map(int, (x1, y1))), tuple(map(int, (x2, y2))), (40, 40, 200), -1)
+            # dark body + light windscreen/rear window/roof bars: plain red was the same grey level as
+            # the asphalt, so the classical (grayscale) baselines could not see it at all
+            cv2.rectangle(img, (int(x1), int(y1)), (int(x2), int(y2)), (30, 30, 150), -1)
+            h = int(y2 - y1)
+            for wy0, wy1 in ((0.15, 0.30), (0.70, 0.82)):
+                cv2.rectangle(img, (int(x1) + 8, int(y1 + wy0 * h)), (int(x2) - 8, int(y1 + wy1 * h)), (210, 200, 190), -1)
+            for wy in (0.40, 0.50, 0.60):
+                cv2.line(img, (int(x1) + 6, int(y1 + wy * h)), (int(x2) - 6, int(y1 + wy * h)), (180, 180, 180), 2)
     out.write(img)
 out.release()
 print("wrote data/sample_lot.mp4 and data/slots_sample.json (synthetic; for plumbing tests only)")
